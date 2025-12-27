@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Procrastination Police",
+  "version": "1.0",
+  "description": "Detects procrastination and blocks it.",
+  "permissions": ["storage", "tabs", "activeTab"],
+  "host_permissions": [
+    "https://soft-bottles-join.lindy.site/*",
+    "*://*.youtube.com/*",
+    "*://*.twitter.com/*",
+    "*://*.x.com/*",
+    "*://*.reddit.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "open-management": {
+      "suggested_key": {
+        "default": "Shift+B"
+      },
+      "description": "Open Management Web App"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*",
+        "*://*.twitter.com/*",
+        "*://*.x.com/*",
+        "*://*.reddit.com/*"
+      ],
+      "js": ["content.js"]
+    }
+  ]
+}
